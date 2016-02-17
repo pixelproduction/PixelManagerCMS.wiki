@@ -4,7 +4,7 @@
 
 * [Why we developed yet another CMS](Why-we-developed-yet-another-CMS)
 * [Requirements](Requirements)
-* Installation
+* [Installation](Installation)
 * [Core concepts](Core-concepts)
 * [The backend UI](The-backend UI)
 * [Defining the data-structure](Defining-the-data-structure)
