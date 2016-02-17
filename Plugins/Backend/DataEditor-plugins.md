@@ -1,4 +1,4 @@
-[TOC]
+[[_TOC_]]
 
 # DataEditor plugins
 
@@ -8,8 +8,7 @@ The plugins are implemented as anonymous function which register objects in the 
 
 You can use the following boilerplate code to write your own custom DataEditor-plugin:
 
-```
-#!JavaScript
+```javascript
 system/custom/backend/public/js/plugins/data-editor-plugins/my-custom-plugin.js
 (function($){
     'use strict';
@@ -37,8 +36,7 @@ In the example above the name *myCustomPlugin* is used for the plugin. This name
 
 As usual, before the plugin can be used we need to register it in the configuration. 
 
-```
-#!php
+```php
 system/custom/config/main.config.php
 <?php return array(
     // [...]
@@ -51,8 +49,7 @@ system/custom/config/main.config.php
 
 Please note that this is the simple form. If it's necessary to load additional JavaScript- and/or CSS-files you can use an associative array instead of a simple string like this:
 
-```
-#!php
+```php
 system/custom/config/main.config.php
 <?php return array(
     // [...]
@@ -129,8 +126,7 @@ This function is not used by the DataEditor itself. It may be called by descenda
 
 Many of the functions mentioned above get passed the parameter **assignedParameters**.  It contains a key-value object which is a copy of the **parameters**-array in the field's definition in the data-structure. To make things easy for the developers responsible for the templates and data-structure it is recommended to keep all parameters optional. The following example shows how this can be achived using the [jQuery.extend()](https://api.jquery.com/jquery.extend/)-function.
 
-```
-#!JavaScript
+```javascript
 (function( $ ){
     
     'use strict';
@@ -179,8 +175,7 @@ Many of the functions mentioned above get passed the parameter **assignedParamet
 
 As mentioned above it's necessary to assign the data associated with a field to it's DOM-container. Because the plugin's functions have only the ID of the container to keep track of a field's state. The following example shows how this can be achived with the [jQuery.data()](https://api.jquery.com/jquery.data/)-function.
 
-```
-#!JavaScript
+```javascript
 (function( $ ){
     
     'use strict';
@@ -221,8 +216,7 @@ As mentioned above it's necessary to assign the data associated with a field to 
 
 The following example shows how to create button, bind a function to the click-event, and unbind the event using the event-namespace.
 
-```
-#!JavaScript
+```javascript
 (function( $ ){
     
     'use strict';

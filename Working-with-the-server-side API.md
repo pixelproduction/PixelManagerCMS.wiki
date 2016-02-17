@@ -1,4 +1,4 @@
-[TOC]
+[[_TOC_]]
 
 # Why are there so many singletons?
 
@@ -8,8 +8,7 @@ Many key parts of the CMS were implemented using the [Singleton-pattern](https:/
 
 The *Config* is a key part of the CMS. You can use it everywhere like
 
-```
-#!php
+```php
 <?php
 	$value = Config::get()->key;
 ?>
@@ -17,8 +16,7 @@ The *Config* is a key part of the CMS. You can use it everywhere like
 
 Because *Config::get()* returns an instance of *RecursiveArrayObject* you can get go as deep as you want, for example:
 
-```
-#!php
+```php
 <?php
 	$value = Config::get()->backendLanguages->list->de->name;
 	// Should print "Deutsch"

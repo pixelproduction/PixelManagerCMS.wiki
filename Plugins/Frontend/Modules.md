@@ -4,8 +4,7 @@ Frontend-modules are another type of plugin. They are loaded and initiated once 
 
 For example the site's navigation can be inserted at any place as a nested <ul>-tag like this:
 
-```
-#!html
+```html
 system/custom/frontend/templates/pages/simple-page.tpl
 <!-- [...] -->
 <div class="navigation">
@@ -28,8 +27,7 @@ Usually a module is implemented as a sub-class of **FrontendModule** (declared i
 
 A simple example:
 
-```
-#!php
+```php
 system/custom/frontend/modules/SimpleModule.php
 <?php
     class SimpleModule extends FrontendModule
@@ -45,8 +43,7 @@ system/custom/frontend/modules/SimpleModule.php
 
 But before we can use it in any template we have to tell the CMS to load it by adding an entry to the **frontendModules**-array in the configuration.
 
-```
-#!php
+```php
 system/custom/config/main.config.php
 <?php return array(
     // [...]
@@ -62,8 +59,7 @@ system/custom/config/main.config.php
 
 Now we could call this module in a template by writing something like this:
 
-```
-#!html
+```html
 <!-- [...] -->
 {module id="simplemodule" test="Some string..."}
 <!-- [...] -->
@@ -71,8 +67,7 @@ Now we could call this module in a template by writing something like this:
 
 The output in the browser should be this:
 
-```
-#!html
+```html
 <!-- [...] -->
 <div class="test">Some string...</div>
 <!-- [...] -->

@@ -1,4 +1,4 @@
-[TOC]
+[[_TOC_]]
 
 # Introduction
 
@@ -29,8 +29,7 @@ In the first step you need to create database-table with two columns of the type
 
 You can use the following SQL-code to create the table for the example:
 
-```
-#!sql
+```sql
 CREATE TABLE IF NOT EXISTS `pm_datatable_example` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `textfield1` text CHARACTER SET utf8,
@@ -60,8 +59,7 @@ The file-structure of our new backend-module looks like this:
 
 Our *model* which will be used both at the frontend and the backend is located in the *system/custom/library*-folder. It's a class derived from *DataTable* (located in *system/core/library/DataTable.php*).
 
-```
-#!php
+```php
 system/custom/library/DataTableExample.php
 <?php
 	class DataTableExample extends DataTable
@@ -133,8 +131,7 @@ In most cases *string* is appropriate.
 
 The folder of our new backend-module contains a couple of files. First, the *view* (a PHP template-file):
 
-```
-#!php
+```php
 system/custom/backend/modules/datatable-example/datatable-example.php
 <!doctype html>
 <!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
@@ -165,8 +162,7 @@ As most of the HTML-code will be generated on-the-fly by the JavaScript-code thi
 
 It loads the JavaScript-file in the public folder of our custom backend-module:
 
-```
-#!JavaScript
+```javascript
 system/custom/backend/modules/datatable-example/public/js/datatable-example.js
 'use strict';
 require(
@@ -198,8 +194,7 @@ This module loads the necessary modules (most importantly the DataTable-module).
 
 Now the only things still missing are the two *controllers*. First, a descendant of *HtmlOutputController*:
 
-```
-#!php
+```php
 system/custom/backend/modules/datatable-example/DataTableExampleController.php
 <?php
 	class DataTableExampleController extends HtmlOutputController
@@ -213,8 +208,7 @@ system/custom/backend/modules/datatable-example/DataTableExampleController.php
 
 Nothing special here, it inherits everything needed vom *HtmlOutputController*. Second, a descendant of *DataTableExchangeController*:
 
-```
-#!php
+```php
 system/custom/backend/modules/datatable-example/DataTableExampleDataExchangeController.php
 <?php
 	class DataTableExampleDataExchangeController extends DataTableExchangeController
@@ -232,8 +226,7 @@ Here, too, most of the functionality is inherited. The constructor creates a new
 
 Now we have all our files in place. The only thing left to do is registering the new backend-module in the configuration:
 
-```
-#!php
+```php
 system/custom/config/main.config.php
 <?php return array(
 	'backendModules' => array(
@@ -267,8 +260,7 @@ system/custom/config/main.config.php
 
 In order to make translations possible we need a second database-table which stores one row per language per item. You can use the following MySQL-code to create such a table:
 
-```
-#!sql
+```sql
 CREATE TABLE IF NOT EXISTS `pm_datatable_example_translations` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `row-id` int(11) DEFAULT NULL,
@@ -280,8 +272,7 @@ CREATE TABLE IF NOT EXISTS `pm_datatable_example_translations` (
 
 The name of the new table is expected to be the same as the first, but with "_translations" added to the end. The three columns *id*, *row-id* and *language-id* are mandatory (and need to be typed exactly as stated above). The fourth column in the example will store the actual data of the new field we define in the updated *DataTableExample*-class below:
 
-```
-#!php
+```php
 system/custom/library/DataTableExample.php
 <?php
 	class DataTableExample extends DataTable
@@ -353,8 +344,7 @@ Now the new third text-field is translatable. For each used language the system 
 
 If you define a lot of fields it can quickly get confusing for the user. To create a clean user interface you can use tabs to split the fields into logical groups. Take look at the next example: 
 
-```
-#!php
+```php
 system/custom/library/DataTableExample.php
 <?php
 	class DataTableExample extends DataTable
@@ -487,8 +477,7 @@ Whenever data from a *DataTable*-based module has to be displayed at the fronten
 
 Let's take a look at the next example:
 
-```
-#!php
+```php
 system/custom/library/DataTableExample.php
 <?php
 	class DataTableExample extends DataTable
@@ -589,8 +578,7 @@ The complete content of the array will be stored as one single JSON-encoded stri
 
 Let's take a look at a more complex *autoMagic*-example:
 
-```
-#!php
+```php
 system/custom/library/DataTableExample.php
 <?php
 	class DataTableExample extends DataTable
@@ -719,8 +707,7 @@ To accomplish this connection we need an additional database-table wich stores p
 
 You may use the next example to create such a table:
 
-```
-#!sql
+```sql
 CREATE TABLE IF NOT EXISTS `pm_products_to_products_keywords` (
   `products-row-id` int(11) DEFAULT NULL,
   `products-keywords-row-id` int(11) DEFAULT NULL
@@ -729,8 +716,7 @@ CREATE TABLE IF NOT EXISTS `pm_products_to_products_keywords` (
 
 The next two examples for the sake of brevity contain only the bare essentials.
 
-```
-#!php
+```php
 system/custom/library/Products.php
 <?php
 	class Products extends DataTable
@@ -810,8 +796,7 @@ system/custom/library/Products.php
 ?>
 ```
 
-```
-#!php
+```php
 system/custom/library/ProductsKeywords.php
 <?php
 	class ProductsKeywords extends DataTable
@@ -922,8 +907,7 @@ The mechanisms for the *update*- and *delete*-actions are similar.
 Sometimes things go wrong. And if they doe it is important to inform the user that something bad happend.
 If you want to inform the user that for example it was impossible to create the new entry because the article-number the user provided already exists you could use:
 
-```
-#!php
+```php
 $this->setCrudMessage('Sorry, but this article-number is already in use', self::CRUD_MESSAGE_TYPE_ERROR);
 ```
 
@@ -935,8 +919,7 @@ There are four different types of message with an appropriate color-code: CRUD_M
 
 Inheritance in JavaScript works fundamentally different than in PHP for example. But nonetheless it is possible and often useful. So take a look at the next example to see how you can overwrite methods of the *DataTable*-object in JavaScript...
 
-```
-#!JavaScript
+```javascript
 'use strict';
 require(
 [

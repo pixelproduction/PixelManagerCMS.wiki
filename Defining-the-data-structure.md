@@ -1,12 +1,11 @@
-[TOC]
+[[_TOC_]]
 
 # Introduction
 
 The data-structure is located in *system/custom/data-structure* and is the central piece of information for the CMS (alongside the configuration). It's important to know that the data-structure is solely defined in the *custom*-folder. The core-system does not define any standard structure.
 
 The data-structure is divided into pages and elements. Every page and every element is defined as an associative array in it's own PHP-file. PHP provides the ability to return an array from any PHP-file like this:
-```
-#!php
+```php
 <?php return array(1, 2, 3); ?>
 ```
 
@@ -28,8 +27,7 @@ Some optional keys can be defined as follows:
 
 Simple example:
 
-```
-#!php
+```php
 <?php return array(
     array(
         'type' => 'singleLineText',
@@ -42,8 +40,7 @@ Simple example:
 
 Advanced example:
 
-```
-#!php
+```php
 <?php return array(
     array(
         'type' => 'image',
@@ -80,8 +77,7 @@ The **parameters**-array of the field must define at least these two mandatory k
 
 In its most simple form an array of fields is defined as follows:
 
-```
-#!php
+```php
 <?php return array(
     array(
         'type' => 'array',
@@ -117,8 +113,7 @@ The optional **orderBy**-array can be used to define one or more of the sub-fiel
 - **additional**: an array with additional fields to sort by. It consists of associative arrays with the keys *fieldId* and (optionally) *direction*.
 
 A more advanced example including the **orderBy**-array:
-```
-#!php
+```php
 <?php return array(
     array(
         'type' => 'array',
@@ -175,8 +170,7 @@ An element consists of three parts:
 
 For example a element which allows the user to add a news-entry to a page:
 
-```
-#!php
+```php
 system/custom/data-structure/elements/news.php
 <?php return array(
     array(
@@ -204,8 +198,7 @@ system/custom/data-structure/elements/news.php
 
 A simple template correspondent to the example above:
 
-```
-#!html
+```html
 system/custom/frontend/templates/elements/news.tpl
 <div class="element news-element">
     <h2>{$date|date:'d.m.Y'} - {$headline}</h2>
@@ -223,8 +216,7 @@ For each element the array contains a key-value pair where the key defines the u
 
 An example correspondent to the examples above:
 
-```
-#!php
+```php
 system/custom/data-structure/elements.php
 <?php return array(
     // [...] 
@@ -247,8 +239,7 @@ Just like an element a page(-template) consists of three parts:
 
 For example a simple page which defines a input for the page-title and an instance of the wysiwyg-editor TinyMCE for editing the page-content:
 
-```
-#!php
+```php
 system/custom/data-structure/pages/simple-page.php
 <?php return array(
     'page' => array(
@@ -274,8 +265,7 @@ system/custom/data-structure/pages/simple-page.php
 
 A simple template correspondent to the example above:
 
-```
-#!html
+```html
 system/custom/frontend/templates/pages/simple-page.tpl
 <!DOCTYPE HTML>
 <html>
@@ -297,8 +287,7 @@ For each page the array contains a key-value pair where the key defines the uniq
 
 An example correspondent to the examples above:
 
-```
-#!php
+```php
 system/custom/data-structure/pages.php
 <?php return array(
     // [...] 
@@ -331,8 +320,7 @@ The third mandatory key depends on the value of the key **type**: For every *dat
 
 It actually sounds more complicated than it is. Let's look at the next example:
 
-```
-#!php
+```php
 system/custom/data-structure/pages/slightly-less-simple-page.php
 <?php return array(
     'head' => array(
@@ -389,8 +377,7 @@ A content-block can define one of these optional keys:
 
 - **colors**: an associative array defining custom colors for the block's header title at the backend.
 
-```
-#!php
+```php
 system/custom/data-structure/pages/a-more-colorful-simple-page.php
 <?php return array(
     'head' => array(

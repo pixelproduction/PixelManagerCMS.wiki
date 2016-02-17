@@ -6,8 +6,7 @@ Usually there is no need to intervene at such a low level in the CMS. But in som
 
 The configuration defines an array called **dataModifiers**, which usually looks like this:
 
-```
-#!php
+```php
 system/core/config/main.config.php
 <?php return array(
     // [...]

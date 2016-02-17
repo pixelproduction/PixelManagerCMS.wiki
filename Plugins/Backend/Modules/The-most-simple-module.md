@@ -12,8 +12,7 @@ The example below is assumed to be located in its own sub-directory in *system/c
 
 First, the template file...
 
-```
-#!php
+```php
 system/custom/backend/modules/simple-module/simple-module.php
 
 <!doctype html>
@@ -77,8 +76,7 @@ system/custom/backend/modules/simple-module/public/css/simple-module.css
 
 The JavaScript module loaded by the template looks like this:
 
-```
-#!Javascript
+```javascript
 system/custom/backend/modules/simple-module/public/js/simple-module.js
 'use strict';
 require(
@@ -98,8 +96,7 @@ function(
 
 The example above defines a JavaScript module compatible to *Require.js*. For more information see [the documentation of Require.js](http://requirejs.org/). Because the template did include the necessary configuration for *Require.js* we can use jQuery just like we are used to. The inner part...
 
-```
-#!JavaScript
+```javascript
 $(function() {
 	$('.test-button').click(function(){
 		console.log('The button of the simple module has been clicked!');
@@ -113,8 +110,7 @@ Please note that you do not have to use *Require.js*, *Bootstrap*, *Modernizr.js
 
 Now that we have all three parts of the *View* in place (HTML, CSS and JavaScript) we can deal with the *Controllers* of our module. The first is a descendant of the *HtmlOutputController*-class. It does not much on its own, everything it does it inherits from its parent class.
 
-```
-#!php
+```php
 system/custom/backend/modules/simple-module/SimpleModuleController.php
 <?php
 	class SimpleModuleController extends HtmlOutputController
@@ -128,8 +124,7 @@ system/custom/backend/modules/simple-module/SimpleModuleController.php
 
 The second controller-class is a descendant of the class *DataTableExchangeController*. It does nothing in this example because we do not make use of the DataExchange module of the backend. But it needs to be present. 
 
-```
-#!php
+```php
 system/custom/backend/modules/simple-module/SimpleModuleDataExchangeController.php
 <?php
 	class SimpleModuleDataExchangeController extends DataTableExchangeController
@@ -140,8 +135,7 @@ system/custom/backend/modules/simple-module/SimpleModuleDataExchangeController.p
 
 Last but not least we have to register our new module in the configuration.
 
-```
-#!php
+```php
 system/custom/config/main.config.php
 <?php return array(
 	'backendModules' => array(
@@ -201,8 +195,7 @@ The core-system uses the *DataExchange*-subsystem for all its Ajax-calls. It is 
 
 Building upon the simple module we created above we change the JavaScript-code like this:
 
-```
-#!Javascript
+```javascript
 system/custom/backend/modules/simple-module/public/js/simple-module.js
 'use strict';
 require(
@@ -257,8 +250,7 @@ function(
 
 Now we can create a function in the DataExchange-controller to handle the request:
 
-```
-#!php
+```php
 system/custom/backend/modules/simple-module/SimpleModuleDataExchangeController.php
 <?php
 	class SimpleModuleDataExchangeController extends DataTableExchangeController

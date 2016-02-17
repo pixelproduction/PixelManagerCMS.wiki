@@ -12,8 +12,7 @@ There is a number of hooks available. For instance hooks which are called whenev
 
 This is exactly what we will do in the following simple example:
 
-```
-#!php
+```php
 system/custom/frontend/plugins/SimplePlugin.php
 <?php
     class SimplePlugin implements PluginInterface
@@ -45,8 +44,7 @@ The class in the example above implements the interface **PluginInterface**. The
 
 At this point it does exactly nothing - because the system doesn't know about it and therefor doesn't load it. We have to edit the configuration first. To get our plugin loaded, registered and executed we need to add an entry to the configuration's "frontendPlugins"-array.
 
-```
-#!php
+```php
 system/custom/config/main.config.php
 <?php return array(
     // [...]
@@ -71,8 +69,7 @@ After editing the configuration our plugin should be loaded and the method **onA
 Let's have a closer look at the registered method:
 
 
-```
-#!php
+```php
 <?php
     // [...]
     public function onAssignPageData($parameters, &$data)

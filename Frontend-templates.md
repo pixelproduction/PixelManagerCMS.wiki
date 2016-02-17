@@ -1,4 +1,4 @@
-[TOC]
+[[_TOC_]]
 
 # Page templates
 
@@ -12,8 +12,7 @@ Using this feature it is possible to have one main (*parent*) template for the b
 
 For example we could create a base layout:
 
-```
-#!html
+```html
 system/custom/frontend/templates/layout.tpl
 <!DOCTYPE HTML>
 <html>
@@ -36,8 +35,7 @@ system/custom/frontend/templates/layout.tpl
 
 Then we would create a template-file for a page with three columns like this:
 
-```
-#!html
+```html
 system/custom/frontend/templates/pages/3-columns.tpl
 {block name="pageTitle"}{$head.title}{/block}
 {block name="content" append}
@@ -55,8 +53,7 @@ system/custom/frontend/templates/pages/3-columns.tpl
 
 And a second template-file for a page containing only a single column:
 
-```
-#!html
+```html
 system/custom/frontend/templates/pages/single-column.tpl
 {block name="pageTitle"}{$head.title}{/block}
 {block name="content" append}
