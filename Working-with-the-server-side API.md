@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Why are there so many singletons?
 
 Many key parts of the CMS were implemented using the [Singleton-pattern](https://en.wikipedia.org/wiki/Singleton_pattern). We used them mostly for things wich encapsulate global data (like the *Config* or *DataStructure*) or functionality which is vital for the CMS, is used in many places and does not change (like *Db*). They are easy to use because they are available in every context and do not have to be instantiated.

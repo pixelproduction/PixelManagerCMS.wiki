@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # DataEditor plugins
 
 The DataEditor is a core part of the backend. Whenever the user opens a page for editing this jQuery-plugin is used to edit the multi-lingual nested data. Every field in the data-structure has a **type**. Every type is implemented as a DataEditor-plugin. 

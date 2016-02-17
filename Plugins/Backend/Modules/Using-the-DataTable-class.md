@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Introduction
 
 The CMS was created around the idea of *pages*. But not everything fits this idea. Product data-bases for example or any kind of *list* which hold data that is displayed at more than one page. Maybe sorted and filtered using user-defined criteria. 

@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # System vs user data
 
 On the root level the CMS is divided into the system part (in the directory *system*) and the user data (in the directory *user-data*).

@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Overview
 
 After login you are presented with a menu-bar at the top and the site-structure at the left side. 

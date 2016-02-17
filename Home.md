@@ -20,7 +20,6 @@
         * Modules
             - [The most simple module](The-most-simple-module)
             - [Using the DataTable class](Using-the-DataTable-class)
-            - [Interaction between modules](Interaction-between-modules)
 * [Working with the server-side API](Working-with-the-server-side-API)
 * Working with the client-side API
 * References

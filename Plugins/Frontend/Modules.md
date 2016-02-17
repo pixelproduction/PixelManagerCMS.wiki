@@ -1,4 +1,4 @@
-# Frontend-modules
+# Frontend modules
 
 Frontend-modules are another type of plugin. They are loaded and initiated once at startup and can then be used in the Smarty templates to insert some HTML-code at the place they are called.
 

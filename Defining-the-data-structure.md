@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Introduction
 
 The data-structure is located in *system/custom/data-structure* and is the central piece of information for the CMS (alongside the configuration). It's important to know that the data-structure is solely defined in the *custom*-folder. The core-system does not define any standard structure.

@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Page templates
 
 The Smarty template-files for displaying the pages at the frontend reside in the directory *system/custom/frontend/templates/pages*. It's important to know that the core-system does not define any frontend templates. The CMS is designed around the idea that each project has it's own custom design.
