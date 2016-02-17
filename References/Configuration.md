@@ -129,7 +129,7 @@ An associative array, defines the available languages of the frontend.
 ### Sub-keys
 
 * **standard:** a string, defines the ID of the language which should be used as the default
-* **list:** an associative array, defines the available languages. The key defines the ID of the language. The value is again an associative array with the keys **name**, **url*, **locale**, **translation**, **preferredSubstitutes** and **icon**. For examples see the configuration file in */system/custom/config/main.config.php* which is part of the Github-repository. 
+* **list:** an associative array, defines the available languages. The key defines the ID of the language. The value is again an associative array with the keys **name**, **url**, **locale**, **translation**, **preferredSubstitutes** and **icon**. For examples see the configuration file in */system/custom/config/main.config.php* which is part of the Github-repository. 
 
 ## omitStandardLanguageInPageUrl
 
@@ -186,7 +186,7 @@ A string, sets the value for PHP´s *date_default_timezone_set()*-function, whic
 
 ## version
 
-An array, represents the version-number of the core-system. Do not overwrite in the custom-config!
+An associative array, represents the version number of the core-system. Do not overwrite in the custom config.
 
 ### Sub-keys:
 
