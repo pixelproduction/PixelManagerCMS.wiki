@@ -20,6 +20,11 @@
         * Modules
             - [The most simple module](The-most-simple-module)
             - [Using the DataTable class](Using-the-DataTable-class)
-* [Working with the server-side API](Working-with-the-server-side-API)
-* Working with the client-side API
+* [Working with the API](Working-with-the-API)
 * References
+    - [Configuration](Configuration)
+    - Plugin hooks
+    - Standard DataEditor plugins
+    - Standard frontend modules
+    - Standard smarty plugins
+    - Global elements
