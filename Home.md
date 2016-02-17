@@ -2,7 +2,7 @@
 
 ## Documentation for developers
 
-* Why we developed yet another CMS
+* [Why we developed yet another CMS](Why-we-developed-yet-another-CMS)
 * Requirements
 * Installation
 * [Core concepts](Core-concepts)
