@@ -3,7 +3,7 @@
 ## Documentation for developers
 
 * [Why we developed yet another CMS](Why-we-developed-yet-another-CMS)
-* Requirements
+* [Requirements](Requirements)
 * Installation
 * [Core concepts](Core-concepts)
 * [The backend UI](The-backend UI)
