@@ -8,6 +8,20 @@ Displays two columns of DataTable-items. The available items on the left and the
 
 * **dataTableClassName (mandatory):** the name of the *DataTable*-descendant
 
+
+### Example
+
+```php
+[
+    'type' => 'assignDataTableRows',
+    'id' => 'assignedProducts',
+    'caption' => 'Assigned products',
+    'parameters' => [
+        'dataTableClassName' => 'products',
+    ]
+]
+```
+
 ## checkbox
 
 Displays an single checkbox with a label.
@@ -31,18 +45,62 @@ Displays an single checkbox with a label.
 ]
 ```
 
-
 ## checkboxGroup
 
 Displays a group of checkboxes. The parameters define if the checkboxes are displayed in a row or beneath each other.
 
 ### Parameters
 
-* **newLine:** a boolean value, if *true* each checkbox/label-combination is displayed in a seperate row
+* **newLine:** a boolean value, if *true* each checkbox/label-combination is displayed in a seperate row. Defaults to *true*.
 * **checkboxes:** an array defining the checkboxes
     - **id:** the ID of the checkbox
     - **label:** the label (visible only at the backend)
     - **checked:** a boolean value, defines if the checkbox is initially checked (only if no saved value is available, if an saved value is available the saved value is used)
+
+### Example
+
+```php
+[
+    'type' => 'checkboxGroup',
+    'id' => 'aGroupOfCheckboxes',
+    'caption' => 'A group of checkboxes',
+    'parameters' => [
+        'newLine' => false,
+        'checkboxes' => [
+            [
+                'id' => 'test1',
+                'label' => 'Checkbox 1',
+                'checked' => false
+            ],
+            [
+                'id' => 'test2',
+                'label' => 'Checkbox 2',
+                'checked' => true
+            ],
+            [
+                'id' => 'test3',
+                'label' => 'Checkbox 3',
+                'checked' => false
+            ]
+        ]
+    ]
+]
+
+```
+
+In this example the saved values can be accessed in the template as follows:
+
+```html
+{if $aGroupOfCheckboxes.test1 == true}
+    <p>Checkbox 1 is checked</p>
+{/if}
+{if $aGroupOfCheckboxes.test2 == true}
+    <p>Checkbox 2 is checked</p>
+{/if}
+{if $aGroupOfCheckboxes.test3 == true}
+    <p>Checkbox 3 is checked</p>
+{/if}
+```
 
 ## datePicker
 
@@ -51,6 +109,26 @@ Displays an DatePicker-widget (with the optional possibility to set the time in 
 ### Parameters
 
 * **time:** a boolean value, if *true* the user can pick a time, too
+
+### Example
+
+```php
+[
+    'type' => 'datePicker',
+    'id' => 'pickADate',
+    'caption' => 'Pick a date',
+    'parameters' => [
+        'time' => true,
+    ]
+]
+```
+
+In templates the value of the DatePicker-widget is returned as a unix timestamp, which can be used as a parameter for the time-related functions of PHP. To make things easier the CMS offers a Smarty plugin to format unix timestamps. See the following example:
+
+```html
+<!-- should output a date like 20.5.2015 -->
+<p>{$pickADate|date:'d.m.Y.'}</p>
+```
 
 ## dropdown
 
@@ -63,6 +141,34 @@ Displays an HTML select-element.
  - **value:** a string, the internal value of the list-item
 * **selectedValue:** the initial value of the select-tag (only if no saved value is available, if an saved value is available the saved value is used)
 
+### Example
+
+```php
+[
+    'type' => 'dropdown',
+    'id' => 'aSelectBox',
+    'caption' => 'A select box',
+    'parameters' => [
+        'selectedValue' => '1',
+        'options' => [
+            [
+                'label' => 'Option 1',
+                'value' => '1'
+            ],
+            [
+                'label' => 'Option 2',
+                'value' => '2'
+            ],
+            [
+                'label' => 'Option 3',
+                'value' => '3'
+            ]
+        ]
+    ]
+]
+
+```
+
 ## hiddenData
 
 An invisible element to store internal data in which should be saved but not be visible to or editable by the user.
@@ -70,6 +176,17 @@ An invisible element to store internal data in which should be saved but not be 
 ### Parameters
 
 None
+
+### Example
+
+```php
+[
+    'type' => 'hiddenData',
+    'id' => 'invisibleData',
+    'caption' => 'Invisible data',
+    'parameters' => []
+]
+```
 
 ## image
 
@@ -94,6 +211,49 @@ Displays an image-container. The user is able to select an image from the image-
     - **forceHeight:** the same as above
     - **jpegQuality:**  the same as above
 
+### Example
+
+```php
+[
+    'type' => 'image',
+    'id' => 'image',
+    'caption' => 'An image',
+    'parameters' => [
+        'forceWidth' => 200,
+        'forceHeight' => 150,
+        'jpegQuality' => 100,
+        'additionalSizes' => [
+            [
+                'id' => 'popup'
+                'maxWidth' => 1024,
+                'maxHeight' => 768,
+                'jpegQuality' => 75
+            ],
+            [
+                'id' => 'original'
+            ]
+        ]
+    ]
+]
+```
+
+The example above creates 3 different versions of a selected image. One foreced to a sizeof 200x150 pixels, one downsampled to a maximum size of 1024x768 pixels and one version which is just a copy of the original image. See the example below to see how an image can be used in a template:
+
+```html
+{if $image.url != ''}
+    <p>
+        Small version: <img src="{$image.url}" width="{$image.width}" height="{$image.height}">
+    </p>
+    <p>
+        Bigger version: <img src="{$image.additionalSizes.popup.url}" width="{$image.additionalSizes.popup.width}" height="{$image.additionalSizes.popup.height}">
+    </p>
+    <p>
+        Original size: <img src="{$image.additionalSizes.original.url}" width="{$image.additionalSizes.original.width}" height="{$image.additionalSizes.original.height}">
+    </p>
+{/if}
+
+```
+
 ## infoText
 
 Displays an informative text, does not store any value.
@@ -101,6 +261,19 @@ Displays an informative text, does not store any value.
 ### Parameters
 
 * **text:** A HTML-encoded text to inform the backend-user about something interesting / important.
+
+### Example
+
+```php
+[
+    'type' => 'infoText',
+    'id' => 'information',
+    'caption' => 'Information',
+    'parameters' => [
+        'text' => '<strong>Important:</strong> Please note that ...',
+    ]
+]
+```
 
 ## link
 
@@ -112,6 +285,29 @@ Displays an textfield to enter a URL. Optionally displays additional buttons whi
 * **showDownloadButton:** a boolean value, if *true* a button to select a file to download from the download-library of the CMS is displayed. Defaults to *true*.
 * **showNewWindow:** a boolean value, if *true* the user can select if the URL should be opened in a new window. Defaults to *true*.
 
+### Example
+
+```php
+[
+    'type' => 'link',
+    'id' => 'aLink',
+    'caption' => 'A link',
+    'parameters' => [
+        'showLinkButton' => true,
+        'showDownloadButton' => true,
+        'showNewWindow' => true
+    ]
+]
+```
+
+See the example below to see how a link can be displayed in a template:
+
+```html
+{if $aLink.url != ''}
+    <a href="{$aLink.url}"{if $aLink.target != ''} target="{$aLink.target}"{/if}>A linked text</a>
+{/if}
+```
+
 ## multiLineText
 
 Displays a textarea-element.
@@ -120,6 +316,19 @@ Displays a textarea-element.
 
 * **cols**: an integer, defines the value for the *cols*-attribute of the textarea. Defaults to *40*.
 * **rows**: an integer, defines the value for the *rows*-attribute of the textarea. Defaults to *5*.
+
+### Example
+
+```php
+[
+    'type' => 'multiLineText',
+    'id' => 'description',
+    'caption' => 'A description',
+    'parameters' => [
+        'rows' => 3
+    ]
+]
+```
 
 ## radioGroup
 
@@ -131,13 +340,55 @@ Displays a group of radio-buttons. Optionally each radio-button is displayed in 
  - **label:** a string, the displayed label of the radio-button
  - **value:** a string, the internal value of the radio-button
 
- ## singleLineText
+ ### Example
+
+```php
+[
+    'type' => 'radioGroup',
+    'id' => 'aRadioGroup',
+    'caption' => 'A group of radio-buttons',
+    'parameters' => [
+        'newLine' => true,
+        'selectedValue' => '1',
+        'radiobuttons' => [
+            [
+                'id' => 'test1',
+                'label' => 'Radio 1',
+                'value' => '1'
+            ],
+            [
+                'id' => 'test2',
+                'label' => 'Radio 2',
+                'value' => '2'
+            ],
+            [
+                'id' => 'test3',
+                'label' => 'Radio 3',
+                'value' => '3'
+            ]
+        ]
+    ]
+]
+```
+
+## singleLineText
 
  Displays an single line textfield (an input-field with the *type*-attribute set to *text*).
 
  ### Parameters
 
  None
+
+### Example
+
+```php
+[
+    'type' => 'singleLineText',
+    'id' => 'name',
+    'caption' => 'Name',
+    'parameters' => []
+]
+```
 
 ## tinyMCE
 
@@ -147,3 +398,16 @@ Displays an instance of the TinyMCE WYSIWYG-editor ([https://www.tinymce.com](ht
 
 * **cssFile:** a string, defines an absolute path to a custom CSS-file (using the *content_css*-parameter of TinyMCE). Defaults to *null*.
 * **styleFormats:** an array defining custom style-formats (see [https://www.tinymce.com/docs/configure/content-formatting/#style_formats](https://www.tinymce.com/docs/configure/content-formatting/#style_formats)). Defaults to *false*.
+
+### Example
+
+```php
+[
+    'type' => 'tinyMCE',
+    'id' => 'name',
+    'caption' => 'Name',
+    'parameters' => [
+        'cssFile' => APPLICATION_ROOT . 'system/custom/frontend/public/css/tiny_mce.css'
+    ]
+]
+```
