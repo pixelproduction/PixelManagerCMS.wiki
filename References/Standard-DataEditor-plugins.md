@@ -17,6 +17,21 @@ Displays an single checkbox with a label.
 * **checked:** a boolean value, defines if the checkbox is initially checked (if no saved value is available, if an saved value is available the saved value is used).
 * **label:** a string, the label displayed to right of the checkbox (visible only at the backend)
 
+### Example
+
+```php
+[
+    'type' => 'checkbox',
+    'id' => 'someCheckbox',
+    'caption' => 'Some checkbox',
+    'parameters' => [
+        'checked' => false,
+        'label' => 'Yes, I want this option to be activated'
+    ]
+]
+```
+
+
 ## checkboxGroup
 
 Displays a group of checkboxes. The parameters define if the checkboxes are displayed in a row or beneath each other.
@@ -25,9 +40,9 @@ Displays a group of checkboxes. The parameters define if the checkboxes are disp
 
 * **newLine:** a boolean value, if *true* each checkbox/label-combination is displayed in a seperate row
 * **checkboxes:** an array defining the checkboxes
-	- **id:** the ID of the checkbox
-	- **label:** the label (visible only at the backend)
-	- **checked:** a boolean value, defines if the checkbox is initially checked (only if no saved value is available, if an saved value is available the saved value is used)
+    - **id:** the ID of the checkbox
+    - **label:** the label (visible only at the backend)
+    - **checked:** a boolean value, defines if the checkbox is initially checked (only if no saved value is available, if an saved value is available the saved value is used)
 
 ## datePicker
 
@@ -72,12 +87,12 @@ Displays an image-container. The user is able to select an image from the image-
 * **imageSelectorStartFolder:** a string, if not *null* sets the initially opened folder in the image-library (relative to the */user-data/images*-folder). Defaults to *null*.
 * **jpegQuality:** an integer, if set it defines the quality of the generated JPEG-file (if the image selected by the user is is in fact an JPEG-file, otherwise this value is ignored). *0* means lowest quality, *100* highest quality. If not set the JPEG-quality is determined by the appropriate value in the configuration.
 * **additionalSizes:** an array defining additional versions of the image.
-	- **id:** a string, defines an uniqe ID. By this ID the additional image can be referred to in the templates.
-	- **maxWidth:** the same as above
-	- **maxHeight:** the same as above
-	- **forceWidth:** the same as above
-	- **forceHeight:** the same as above
-	- **jpegQuality:**  the same as above
+    - **id:** a string, defines an uniqe ID. By this ID the additional image can be referred to in the templates.
+    - **maxWidth:** the same as above
+    - **maxHeight:** the same as above
+    - **forceWidth:** the same as above
+    - **forceHeight:** the same as above
+    - **jpegQuality:**  the same as above
 
 ## infoText
 
