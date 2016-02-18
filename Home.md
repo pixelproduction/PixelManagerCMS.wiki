@@ -25,6 +25,6 @@
     - [Configuration](Configuration)
     - Plugin hooks
     - [Standard DataEditor plugins](Standard-DataEditor-plugins)
-    - Standard frontend modules
+    - [Standard frontend modules](Standard-frontend-modules)
     - Standard smarty plugins
     - Global elements
