@@ -337,8 +337,8 @@ Displays a group of radio-buttons. Optionally each radio-button is displayed in 
 * **newLine:**  a boolean value, if *true* each radio-button is displayed in a seperate line
 * **selectedValue:** the initial selected value of the radio-group (only if no saved value is available, if an saved value is available the saved value is used)
 * **radiobuttons:** an array defining the radio-buttons of the group
- - **label:** a string, the displayed label of the radio-button
- - **value:** a string, the internal value of the radio-button
+    - **label:** a string, the displayed label of the radio-button
+    - **value:** a string, the internal value of the radio-button
 
  ### Example
 
