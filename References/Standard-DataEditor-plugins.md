@@ -237,7 +237,7 @@ Displays an image-container. The user is able to select an image from the image-
 ]
 ```
 
-The example above creates 3 different versions of a selected image. One foreced to a sizeof 200x150 pixels, one downsampled to a maximum size of 1024x768 pixels and one version which is just a copy of the original image. See the example below to see how an image can be used in a template:
+The example above creates 3 different versions of a selected image. One forced to a size of 200x150 pixels, one downsampled to a maximum size of 1024x768 pixels and one version which is just a copy of the original image. See the example below to see how an image can be used in a template:
 
 ```html
 {if $image.url != ''}
@@ -277,7 +277,7 @@ Displays an informative text, does not store any value.
 
 ## link
 
-Displays an textfield to enter a URL. Optionally displays additional buttons which enables the user to select a page and / or a file for download.
+Displays an text-field to enter an URL. Optionally displays additional buttons which enables the user to select a page and / or a file to download.
 
 ### Parameters
 
@@ -335,8 +335,8 @@ Displays a textarea-element.
 Displays a group of radio-buttons. Optionally each radio-button is displayed in a seperate line.
 
 * **newLine:**  a boolean value, if *true* each radio-button is displayed in a seperate line
-* **selectedValue:**  the initial selected value of the radio-group (only if no saved value is available, if an saved value is available the saved value is used)
-* **radiobuttons:**  an array defining the radio-buttons of the group
+* **selectedValue:** the initial selected value of the radio-group (only if no saved value is available, if an saved value is available the saved value is used)
+* **radiobuttons:** an array defining the radio-buttons of the group
  - **label:** a string, the displayed label of the radio-button
  - **value:** a string, the internal value of the radio-button
 
@@ -373,11 +373,11 @@ Displays a group of radio-buttons. Optionally each radio-button is displayed in 
 
 ## singleLineText
 
- Displays an single line textfield (an input-field with the *type*-attribute set to *text*).
+Displays an single line textfield (an input-field with the *type*-attribute set to *text*).
 
- ### Parameters
+### Parameters
 
- None
+None
 
 ### Example
 
