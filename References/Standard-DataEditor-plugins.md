@@ -340,7 +340,7 @@ Displays a group of radio-buttons. Optionally each radio-button is displayed in 
     - **label:** a string, the displayed label of the radio-button
     - **value:** a string, the internal value of the radio-button
 
- ### Example
+### Example
 
 ```php
 [
