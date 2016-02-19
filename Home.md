@@ -20,7 +20,6 @@
         * Modules
             - [The most simple module](The-most-simple-module)
             - [Using the DataTable class](Using-the-DataTable-class)
-* [Working with the API](Working-with-the-API)
 * References
     - [Configuration](Configuration)
     - [Plugin hooks](Plugin-hooks)
