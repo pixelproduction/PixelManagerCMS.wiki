@@ -6,9 +6,9 @@ The configuration contains the two arrays **frontendPlugins** and **backendPlugi
 
 The plugin system used by the frontend and the backend is exactly the same. So it is possible to load the same plugin for the frontend and for the backend (there are some cases in which this could be useful). Because the code is usually strictly divided into seperate directories for frontend and backend it would be reasonable to outsource the functionality of the plugin into a seperate class and keep it in the directory *system/custom/libray*. In most cases the plugins apply only to either the frontend or the backend so this is not necessary.
 
-## So what can plugins do?
+## How do plugins work?
 
-There is a number of hooks available. For instance hooks which are called whenever a page is loaded, when a page is saved, deleted or published. The most frontend plugins however need to assign additional data to the Smarty templates before the output is sent to the browser.
+There are a few dozen of different [hooks available](Plugin-hooks) in the CMS. For instance hooks which are called whenever a page is loaded, when a page is saved, deleted or published. The most frontend plugins however need to assign additional data to the Smarty templates before the output is sent to the browser.
 
 This is exactly what we will do in the following simple example:
 
