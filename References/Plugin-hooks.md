@@ -2,51 +2,62 @@
 
 ## Plugin::ACCEPT_QUERY_STRING
 
-
+Is called by the standard frontend router if the requested URL does not specify a page directly. Called by *StandardFrontendRouter::route()*.
 
 ### Parameters
 
-
+* **pageId:** the ID of the page in the navigation trail which is currently asked if it accepts the query and handles the request
+* **languageId:** the ID of the requested language
+* **queryString:** the query string
+* **pageProperties:** the properties of the page referred to by *pageId*
 
 ### Data
 
+A boolean value. Set to *true* if the plugin wants to accept the requested query.
 
 
 ## Plugin::AFTER_DELETE_PAGE
 
-
+Called by *Pages::delete()*, after a page has been deleted.
 
 ### Parameters
 
-
+* **pageId:** the ID of the deleted page
+* **pageFolder:** the folder of the deleted page
 
 ### Data
 
-
+*Null*
 
 ## Plugin::AFTER_DISPLAY
 
+Called by *StandardFrontendController::run()* after the page has been displayed.
 
 
 ### Parameters
 
-
+* **preview:** *true* if previewed from backend
+* **pageId:** the ID of the requested page
+* **languageId:** the ID of the requested language
 
 ### Data
 
-
+*Null*
 
 ## Plugin::AFTER_IMAGE_RESIZE
 
-
+Called by *ImageresizeController::ResizeImage()* after an image has been downsampled and saved.
 
 ### Parameters
 
-
+* **source:** the path of the source image
+* **parameters:** the parameters passed from the field-definition in the data-structure
+* **preview:** *true* if previewed from backend
+* **customSettings:** the settings the user made via the *Edit*-button of the image at the backend
 
 ### Data
 
-
+A string, the path to the downsampled image, relative to the */user-data/tmp/images*-folder
 
 ## Plugin::AFTER_LOAD_PAGE_DATA_FIELDS
 
