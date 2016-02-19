@@ -63,8 +63,7 @@ The *public*-folder of the module is located (in this example) in *system/custom
 
 The stylesheet in this example only contains a simple test-case:
 
-```
-#!css
+```css
 system/custom/backend/modules/simple-module/public/css/simple-module.css
 .test-box {
 	background: #000;
@@ -161,6 +160,8 @@ system/custom/config/main.config.php
 		),
 		// [...]
 	),
+	'showBackendModulesMenu'			  => true,
+	'showBackendModulesTab'				  => true,
 	// [...]
 ); ?>
 ```
@@ -183,6 +184,8 @@ Each item in the **backendModulesTabGroups**-array defines a set of (mandatory) 
 
 - **caption**: The caption of the group.
 - **position**: An arbitrary number to sort the groups within the modules-tab.
+
+The **showBackendModulesMenu**- and **showBackendModulesTab**-keys control if the backend displays the modules in a submenu in the menu-bar and / or in the *Modules*-tab. Both are set to *false* by default, therefore we set them to *true* in our custom configuration.
 
 # How to use the DataExchange-subsystem to make Ajax-calls
 
