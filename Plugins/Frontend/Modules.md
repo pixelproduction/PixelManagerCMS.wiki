@@ -2,7 +2,7 @@
 
 Frontend-modules are another type of plugin. They are loaded and initiated once at startup and can then be used in the Smarty templates to insert some HTML-code at the place they are called.
 
-For example the site's navigation can be inserted at any place as a nested <ul>-tag like this:
+For example the site's navigation can be inserted at any place as a nested UL-tag like this:
 
 ```html
 system/custom/frontend/templates/pages/simple-page.tpl
@@ -13,7 +13,7 @@ system/custom/frontend/templates/pages/simple-page.tpl
 <!-- [...] -->
 ```
 
-The module gets passed the three parameters *page*, *language* and *onlyactive* as an associative array and a reference to the current Smarty-object. It returns a string with the sites's tree-structure as a nested <ul>-list. The return-value of the method is inserted into the template.
+The module gets passed the three parameters *page*, *language* and *onlyactive* as an associative array and a reference to the current Smarty-object. It returns a string with the sites's tree-structure as a nested UL-list. The return-value of the method is inserted into the template.
 
 Frontend-modules are classes which implement the interface **FrontendModuleInterface** (declared in *system/core/library/FrontendModuleInterface.php*).
 
