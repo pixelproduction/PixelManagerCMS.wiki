@@ -12,7 +12,7 @@ Displays a breadrumb-navigation. Returns an unordered list (UL-tag) with the ele
 
 ### Example
 
-```html
+```smarty
 <div class="breadcrumb">
 	{module id="breadrumb" page=$pageId language=$languageId}
 </div>
@@ -29,7 +29,7 @@ Displays the caption of one of the parent pages of the specified page.
 
 ### Example
 
-```html
+```smarty
 <span class="category">
 	{module id="category" page=$pageId language=$languageId level=0}
 </span>
@@ -52,7 +52,7 @@ Displays the page-tree as an unordered list (UL-tag).
 
 ### Example
 
-```html
+```smarty
 <nav class="main-navigation">
 	<!-- displays the first two levels of the page-tree as a dropdown-menu -->
 	{module id="navigation" page=$pageId language=$languageId level=0 depth=2 onlyactive=false}

@@ -4,7 +4,7 @@ Frontend-modules are another type of plugin. They are loaded and initiated once 
 
 For example the site's navigation can be inserted at any place as a nested UL-tag like this:
 
-```html
+```smarty
 system/custom/frontend/templates/pages/simple-page.tpl
 <!-- [...] -->
 <div class="navigation">
@@ -59,7 +59,7 @@ system/custom/config/main.config.php
 
 Now we could call this module in a template by writing something like this:
 
-```html
+```smarty
 <!-- [...] -->
 {module id="simplemodule" test="Some string..."}
 <!-- [...] -->
@@ -67,7 +67,7 @@ Now we could call this module in a template by writing something like this:
 
 The output in the browser should be this:
 
-```html
+```smarty
 <!-- [...] -->
 <div class="test">Some string...</div>
 <!-- [...] -->

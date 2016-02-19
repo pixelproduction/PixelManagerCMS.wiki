@@ -90,7 +90,7 @@ Displays a group of checkboxes. The parameters define if the checkboxes are disp
 
 In this example the saved values can be accessed in the template as follows:
 
-```html
+```smarty
 {if $aGroupOfCheckboxes.test1 == true}
     <p>Checkbox 1 is checked</p>
 {/if}
@@ -125,7 +125,7 @@ Displays an DatePicker-widget (with the optional possibility to set the time in 
 
 In templates the value of the DatePicker-widget is returned as a unix timestamp, which can be used as a parameter for the time-related functions of PHP. To make things easier the CMS offers a Smarty plugin to format unix timestamps. See the following example:
 
-```html
+```smarty
 <!-- should output a date like 20.5.2015 -->
 <p>{$pickADate|date:'d.m.Y.'}</p>
 ```
@@ -239,7 +239,7 @@ Displays an image-container. The user is able to select an image from the image-
 
 The example above creates 3 different versions of a selected image. One forced to a size of 200x150 pixels, one downsampled to a maximum size of 1024x768 pixels and one version which is just a copy of the original image. See the example below to see how an image can be used in a template:
 
-```html
+```smarty
 {if $image.url != ''}
     <p>
         Small version: <img src="{$image.url}" width="{$image.width}" height="{$image.height}">
@@ -302,7 +302,7 @@ Displays an text-field to enter an URL. Optionally displays additional buttons w
 
 See the example below to see how a link can be displayed in a template:
 
-```html
+```smarty
 {if $aLink.url != ''}
     <a href="{$aLink.url}"{if $aLink.target != ''} target="{$aLink.target}"{/if}>A linked text</a>
 {/if}

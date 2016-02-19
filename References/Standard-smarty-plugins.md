@@ -13,7 +13,7 @@ Loads the content of a page, extracts the specified field and stores it in a tem
 
 ### Example
 
-```html
+```smarty
 {extract page="some-uniqe-page-id" var="foreignPageTitle" path="head > pageTitle" language=$languageId}
 <!-- displays the page title of the page with the uniqe ID "some-uniqe-page-id" -->
 <p>{$foreignPageTitle}</p>
@@ -32,7 +32,7 @@ Loads all rows of a *DataTable*-descendant and stores them in a template-variabl
 
 ### Example
 
-```html
+```smarty
 <!-- loads all rows of the class Products and displays them -->
 {getDataTableAllRows var="allRows" class="Products"}
 {foreach from=$allRows item="row"}
@@ -54,7 +54,7 @@ Loads one row of a *DataTable*-descendant and stores it in a template-variable.
 
 ### Example
 
-```html
+```smarty
 <!-- loads the row with the ID 78 using the class Products -->
 {getDataTableRow var="oneRow" class="Products" row="78"}
 <p><strong>{$oneRow.name}</strong> (ID: {$oneRow.id})</p>
@@ -76,7 +76,7 @@ Loads all rows of a *DataTable*-descendant which match the provided search-strin
 
 ### Example
 
-```html
+```smarty
 <!-- loads all rows which contain the string "Test" using the class Products -->
 {getDataTableSearchResult var="result" class="Products" search="Test" connected=true}
 {if $result|@count > 0}
@@ -102,7 +102,7 @@ Loads a selection of rows of a *DataTable*-descendant and stores them in a templ
 
 ### Example
 
-```html
+```smarty
 <!-- loads the rows with the IDs 4, 7 and 9 of the class Products and displays them -->
 {getDataTableSomeRows var="someRows" class="Products" rows="4,7,9"}
 {foreach from=$someRows item="row"}
@@ -122,7 +122,7 @@ Loads the content of a page and stores it in a template-variable.
 
 ### Example
 
-```html
+```smarty
 {load page="some-uniqe-page-id" var="foreignPageData" language=$languageId}
 <!-- displays the page title of the page with the uniqe ID "some-uniqe-page-id" -->
 <p>{$foreignPageData.head.pageTitle}</p>
@@ -139,7 +139,7 @@ Loads a frontend-module and displays its output.
 
 ### Example
 
-```html
+```smarty
 <nav class="main-navigation">
 	<!-- displays the first two levels of the page-tree as a dropdown-menu -->
 	{module id="navigation" page=$pageId language=$languageId level=0 depth=2 onlyactive=false}
@@ -157,7 +157,7 @@ Generates the absolute URL of a given page for the given language and inserts it
 
 ### Example
 
-```html
+```smarty
 <a href="{pageUrl page='home' language=$languageId}">A link to the homepage</a>
 ```
 
@@ -171,7 +171,7 @@ Displays the translated value for a given text if available. If no translation c
 
 ### Example
 
-```html
+```smarty
 <p>{translate text="Translate me..."}</p>
 ```
 
@@ -185,7 +185,7 @@ Inserts an URL to a file in the */system/custom/frontend/public*-folder which co
 
 ### Example
 
-```html
+```smarty
 <link rel="stylesheet" href="{versionize file='css/main.css'}">
 ```
 
@@ -199,7 +199,7 @@ Converts the given unix-timestamp into a human-readable format (internally it is
 
 ### Example
 
-```html
+```smarty
 <!-- should output a date like 20.5.2015 -->
 <p>{$pickADate|date:'d.m.Y.'}</p>
 ```
@@ -215,7 +215,7 @@ Sorts an array (which is expected to originate from a call to function of a *Dat
 
 ### Example
 
-```html
+```smarty
 <!-- loads all rows of the class Products, sorts them descending by name and displays them -->
 {getDataTableAllRows var="allRows" class="Products"}
 {$sorted = $allRows|@sortDataTableRows:'name':'desc'}
@@ -234,7 +234,7 @@ Converts the given unix-timestamp into a human-readable format (internally it is
 
 ### Example
 
-```html
+```smarty
 <!-- should output a date like 20.5.2015 -->
 <p>{$pickADate|strftime:'%d.%m.%Y'}</p>
 ```

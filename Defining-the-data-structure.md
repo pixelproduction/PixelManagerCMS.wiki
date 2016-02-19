@@ -196,7 +196,7 @@ system/custom/data-structure/elements/news.php
 
 A simple template correspondent to the example above:
 
-```html
+```smarty
 system/custom/frontend/templates/elements/news.tpl
 <div class="element news-element">
     <h2>{$date|date:'d.m.Y'} - {$headline}</h2>
@@ -263,7 +263,7 @@ system/custom/data-structure/pages/simple-page.php
 
 A simple template correspondent to the example above:
 
-```html
+```smarty
 system/custom/frontend/templates/pages/simple-page.tpl
 <!DOCTYPE HTML>
 <html>
