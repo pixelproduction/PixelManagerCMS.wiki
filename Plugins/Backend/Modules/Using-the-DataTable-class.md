@@ -438,8 +438,7 @@ For such cases you can use some Smarty-plugins built into the CMS.
 
 A simple example:
 
-```
-#!smarty
+```smarty
 system/custom/frontend/templates/pages/standard.tpl
 {block name=content append}
     {$content}
@@ -458,8 +457,7 @@ Besides *getDataTableAllRows* there are *getDataTableRow* to get one item by its
 
 Often it is necessary to display the content of a list in an sorted order. You can use the modifier *sortDataTableRows* to accomplish this. An example:
 
-```
-#!smarty
+```smarty
 system/custom/frontend/templates/pages/standard.tpl
 {block name=content append}
     {$content}
