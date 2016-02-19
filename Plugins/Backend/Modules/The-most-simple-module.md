@@ -21,34 +21,34 @@ system/custom/backend/modules/simple-module/simple-module.php
 <!--[if IE 8]>    <html class="no-js lt-ie9" lang="en"> <![endif]-->
 <!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
 
-	<head>
+    <head>
 
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-		<meta name="viewport" content="width=device-width">
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="width=device-width">
 
-		<title>A simple module</title>
-		
-		<link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/libs/bootstrap/css/bootstrap.min.css">
-		<link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/style.css">
-		<?php echo $var->additionalStylesheets; ?>
-		<link rel="stylesheet" href="<?php echo $var->modulePublicUrl; ?>css/simple-module.css">
-		
-		<script src="<?php echo $var->publicUrl; ?>js/libs/modernizr.js"></script>
-		<?php include(APPLICATION_ROOT . "system/core/backend/views/html-output/require-js-config.inc.php"); ?>
-		<script data-main="<?php echo $var->modulePublicUrl; ?>js/simple-module.js" src="<?php echo $var->publicUrl; ?>js/libs/require.js"></script>
+        <title>A simple module</title>
+        
+        <link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/libs/bootstrap/css/bootstrap.min.css">
+        <link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/style.css">
+        <?php echo $var->additionalStylesheets; ?>
+        <link rel="stylesheet" href="<?php echo $var->modulePublicUrl; ?>css/simple-module.css">
+        
+        <script src="<?php echo $var->publicUrl; ?>js/libs/modernizr.js"></script>
+        <?php include(APPLICATION_ROOT . "system/core/backend/views/html-output/require-js-config.inc.php"); ?>
+        <script data-main="<?php echo $var->modulePublicUrl; ?>js/simple-module.js" src="<?php echo $var->publicUrl; ?>js/libs/require.js"></script>
 
-	</head>
+    </head>
 
-	<body>
+    <body>
 
-		<div class="pixelmanager-iframe-wrapper">
-			<h1>Hello world!</h1>
-			<div class="test-box">A box to test if the custom stylesheet is loaded</div>
-			<button class="test-button">Click me!</button>
-		</div>
+        <div class="pixelmanager-iframe-wrapper">
+            <h1>Hello world!</h1>
+            <div class="test-box">A box to test if the custom stylesheet is loaded</div>
+            <button class="test-button">Click me!</button>
+        </div>
 
-	</body>
+    </body>
 
 </html>
 ```
@@ -66,10 +66,10 @@ The stylesheet in this example only contains a simple test-case:
 ```css
 system/custom/backend/modules/simple-module/public/css/simple-module.css
 .test-box {
-	background: #000;
-	color: #fff;
-	padding: 20px;
-	margin: 20px 0;
+    background: #000;
+    color: #fff;
+    padding: 20px;
+    margin: 20px 0;
 }
 ```
 
@@ -80,15 +80,15 @@ system/custom/backend/modules/simple-module/public/js/simple-module.js
 'use strict';
 require(
 [
-	"jquery"
+    "jquery"
 ], 
 function(
-	$;
-) {															
+    $;
+) {                                                         
     $(function() {
-		$('.test-button').click(function(){
-			console.log('The button of the simple module has been clicked!');
-		});
+        $('.test-button').click(function(){
+            console.log('The button of the simple module has been clicked!');
+        });
     });
 });
 ```
@@ -97,9 +97,9 @@ The example above defines a JavaScript module compatible to *Require.js*. For mo
 
 ```javascript
 $(function() {
-	$('.test-button').click(function(){
-		console.log('The button of the simple module has been clicked!');
-	});
+    $('.test-button').click(function(){
+        console.log('The button of the simple module has been clicked!');
+    });
 });
 ```
 
@@ -112,12 +112,12 @@ Now that we have all three parts of the *View* in place (HTML, CSS and JavaScrip
 ```php
 system/custom/backend/modules/simple-module/SimpleModuleController.php
 <?php
-	class SimpleModuleController extends HtmlOutputController
-	{
-		public function defaultAction()
-		{
-		}
-	}
+    class SimpleModuleController extends HtmlOutputController
+    {
+        public function defaultAction()
+        {
+        }
+    }
 ?>
 ```
 
@@ -126,9 +126,9 @@ The second controller-class is a descendant of the class *DataTableExchangeContr
 ```php
 system/custom/backend/modules/simple-module/SimpleModuleDataExchangeController.php
 <?php
-	class SimpleModuleDataExchangeController extends DataTableExchangeController
-	{
-	}
+    class SimpleModuleDataExchangeController extends DataTableExchangeController
+    {
+    }
 ?>
 ```
 
@@ -137,32 +137,32 @@ Last but not least we have to register our new module in the configuration.
 ```php
 system/custom/config/main.config.php
 <?php return array(
-	'backendModules' => array(
-		'simpleModule' => array(
-			'name'						  => 'Simple Module',
-			'url'						  => 'simple-module',
-			'htmlOutputView'			  => APPLICATION_ROOT . 'system/custom/backend/modules/simple-module/SimpleModule.php',
-			'htmlOutputControllerFile'	  => APPLICATION_ROOT . 'system/custom/backend/modules/simple-module/SimpleModuleController.php',
-			'htmlOutputControllerClass'	  => 'SimpleModuleController',
-			'dataExchangeControllerFile'  => APPLICATION_ROOT . 'system/custom/backend/modules/simple-module/SimpleModuleDataExchangeController.php',
-			'dataExchangeControllerClass' => 'SimpleModuleDataExchangeController',
-			'publicFolderUrl'			  => 'system/custom/backend/modules/simple-module/public/',
-			'aclResourceId'				  => 'SimpleModuleModule',
-			'showInTabGroup'			  => 'myModules',
-			'position'					  => 1,
-		),
-		// [...]
-	),
-	'backendModulesTabGroups' => array(
-		'myModules' => array(
-			'caption' 					  => 'My modules',
-			'position'					  => 1,
-		),
-		// [...]
-	),
-	'showBackendModulesMenu'			  => true,
-	'showBackendModulesTab'				  => true,
-	// [...]
+    'backendModules' => array(
+        'simpleModule' => array(
+            'name'                        => 'Simple Module',
+            'url'                         => 'simple-module',
+            'htmlOutputView'              => APPLICATION_ROOT . 'system/custom/backend/modules/simple-module/SimpleModule.php',
+            'htmlOutputControllerFile'    => APPLICATION_ROOT . 'system/custom/backend/modules/simple-module/SimpleModuleController.php',
+            'htmlOutputControllerClass'   => 'SimpleModuleController',
+            'dataExchangeControllerFile'  => APPLICATION_ROOT . 'system/custom/backend/modules/simple-module/SimpleModuleDataExchangeController.php',
+            'dataExchangeControllerClass' => 'SimpleModuleDataExchangeController',
+            'publicFolderUrl'             => 'system/custom/backend/modules/simple-module/public/',
+            'aclResourceId'               => 'SimpleModuleModule',
+            'showInTabGroup'              => 'myModules',
+            'position'                    => 1,
+        ),
+        // [...]
+    ),
+    'backendModulesTabGroups' => array(
+        'myModules' => array(
+            'caption'                     => 'My modules',
+            'position'                    => 1,
+        ),
+        // [...]
+    ),
+    'showBackendModulesMenu'              => true,
+    'showBackendModulesTab'               => true,
+    // [...]
 ); ?>
 ```
 
@@ -203,49 +203,49 @@ system/custom/backend/modules/simple-module/public/js/simple-module.js
 'use strict';
 require(
 [
-	"jquery"
+    "jquery"
 ], 
 function(
-	$;
-) {															
+    $;
+) {                                                         
     $(function() {
 
-	    // get an unique ID and insert an invisible element to the body of the iFrame
-	    var requestCallBackId = parent.pixelmanagerGlobal.dataExchange.createCallbackItem('body', window.frameElement.id);
+        // get an unique ID and insert an invisible element to the body of the iFrame
+        var requestCallBackId = parent.pixelmanagerGlobal.dataExchange.createCallbackItem('body', window.frameElement.id);
 
-	    // We now can bind an custom event to this element
-	    $("#" + requestCallBackId).on("success.pixelmanager", function(event, data){
-	    	console.log('The request was successful!');
-	    	console.log(data);
-	    });
+        // We now can bind an custom event to this element
+        $("#" + requestCallBackId).on("success.pixelmanager", function(event, data){
+            console.log('The request was successful!');
+            console.log(data);
+        });
 
-	    // If the DataExchange-subsystem was not able to fulfill the request, another event is triggered:
-	    $("#" + requestCallBackId).on("fail.pixelmanager", function(event){
-	    	console.log('The request failed!');
-	    });
+        // If the DataExchange-subsystem was not able to fulfill the request, another event is triggered:
+        $("#" + requestCallBackId).on("fail.pixelmanager", function(event){
+            console.log('The request failed!');
+        });
 
-		// Click-handler for the button
-		$('.test-button').click(function(){
+        // Click-handler for the button
+        $('.test-button').click(function(){
 
-			// Make the request
-			parent.pixelmanagerGlobal.dataExchange.request(
-				// A caption for the request-window
-				'Our custom request',
-				// The requested URL
-				parent.pixelmanagerGlobal.baseUrl + 'admin/modules/simple-module/data-exchange/getsomething',
-				// An key-value object with parameters which are posted to the controller
-				{
-					'someParameter': 'Some data'
-				},
-				// The ID of the callback-element
-				requestCallBackId,
-				// The ID of the iFrame
-				window.frameElement.id,
-				// A reference to the current jQuery-object
-				$
-			);
+            // Make the request
+            parent.pixelmanagerGlobal.dataExchange.request(
+                // A caption for the request-window
+                'Our custom request',
+                // The requested URL
+                parent.pixelmanagerGlobal.baseUrl + 'admin/modules/simple-module/data-exchange/getsomething',
+                // An key-value object with parameters which are posted to the controller
+                {
+                    'someParameter': 'Some data'
+                },
+                // The ID of the callback-element
+                requestCallBackId,
+                // The ID of the iFrame
+                window.frameElement.id,
+                // A reference to the current jQuery-object
+                $
+            );
 
-		});
+        });
 
     });
 });
@@ -256,33 +256,33 @@ Now we can create a function in the DataExchange-controller to handle the reques
 ```php
 system/custom/backend/modules/simple-module/SimpleModuleDataExchangeController.php
 <?php
-	class SimpleModuleDataExchangeController extends DataTableExchangeController
-	{
-		public function getsomethingAction()
-		{
-			// Read the parameters
-			$someParameter = Request::postParam('someParameter', null);
+    class SimpleModuleDataExchangeController extends DataTableExchangeController
+    {
+        public function getsomethingAction()
+        {
+            // Read the parameters
+            $someParameter = Request::postParam('someParameter', null);
 
-			// If a mandatory parameter is not set,
-			// we should use the inherited function $this->error()
-			if ($someParameter === null) {
-				$this->error(self::RESULT_ERROR_BAD_REQUEST);
-				return;
-			}
+            // If a mandatory parameter is not set,
+            // we should use the inherited function $this->error()
+            if ($someParameter === null) {
+                $this->error(self::RESULT_ERROR_BAD_REQUEST);
+                return;
+            }
 
-			// We build an associative array with the data to return
-			$data = array(
-				'someReturnValue' => 'The data is automatically JSON-encoded',
-				'anotherKey' => array(
-					'nested' => 'Deeply nested arrays are welcome',
-				)
-			);
+            // We build an associative array with the data to return
+            $data = array(
+                'someReturnValue' => 'The data is automatically JSON-encoded',
+                'anotherKey' => array(
+                    'nested' => 'Deeply nested arrays are welcome',
+                )
+            );
 
-			// If everything worked as expected we return
-			// the requested data via the inherited function $this->success() 
-			$this->success($data);
-		}
-	}
+            // If everything worked as expected we return
+            // the requested data via the inherited function $this->success() 
+            $this->success($data);
+        }
+    }
 ?>
 ```
 

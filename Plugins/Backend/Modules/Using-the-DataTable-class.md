@@ -40,18 +40,18 @@ The file-structure of our new backend-module looks like this:
 
 ```
 > system
-	> custom
-		> backend
-			> modules
-				> datatable-example
-					> public
-						> js
-							data-table.js
-					datatable-example.php
-					DataTableExampleController.php
-					DataTableExampleDataExchangeController.php
-		> library
-			DataTableExample.php
+    > custom
+        > backend
+            > modules
+                > datatable-example
+                    > public
+                        > js
+                            data-table.js
+                    datatable-example.php
+                    DataTableExampleController.php
+                    DataTableExampleDataExchangeController.php
+        > library
+            DataTableExample.php
 
 ```
 
@@ -60,41 +60,41 @@ Our *model* which will be used both at the frontend and the backend is located i
 ```php
 system/custom/library/DataTableExample.php
 <?php
-	class DataTableExample extends DataTable
-	{
-		public function __construct()
-		{
-			// Important: Call the inherited constructor
+    class DataTableExample extends DataTable
+    {
+        public function __construct()
+        {
+            // Important: Call the inherited constructor
             parent::__construct();
 
-			// The name of database-table we want to use (without the prefix)
+            // The name of database-table we want to use (without the prefix)
             $this->setDbTable('datatable_example');
             
             // The fields we like to define, the IDs map to the column names of the table
             $this->setFields(
-				array(
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield1',
-						'caption' => 'Text-field 1',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield2',
-						'caption' => 'Text-field 2',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-				)
-			);
+                array(
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield1',
+                        'caption' => 'Text-field 1',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield2',
+                        'caption' => 'Text-field 2',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                )
+            );
 
             // The fields we would like to show in the main list
             $this->setColumns(
-				array(
+                array(
                     array(
                         'id' => 'textfield1',
                         'caption' => 'Text-field 1',
@@ -103,14 +103,14 @@ system/custom/library/DataTableExample.php
                         'id' => 'textfield2',
                         'caption' => 'Text-field 2',
                     ),
-				)
-			);
+                )
+            );
 
             // Important for this example: We do not make use of the translation-table
             // (this feature will be explained later in this chapter)
             $this->setLanguagesConfig(null);
-		}
-	}
+        }
+    }
 ?>
 ```
 
@@ -137,21 +137,21 @@ system/custom/backend/modules/datatable-example/datatable-example.php
 <!--[if IE 8]>    <html class="no-js lt-ie9" lang="en"> <![endif]-->
 <!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-	<title>DataTable Example</title>
-	<meta name="viewport" content="width=device-width">
-	<link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/libs/bootstrap/css/bootstrap.min.css">
-	<link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/libs/jquery-ui/jquery-ui.css">
-	<link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/libs/data-tables/css/jquery.dataTables.css">
-	<link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/style.css">
-	<?php echo $var->additionalStylesheets; ?>
-	<script src="<?php echo $var->publicUrl; ?>js/libs/modernizr.js"></script>
-	<?php include(APPLICATION_ROOT . "system/core/backend/views/html-output/require-js-config.inc.php"); ?>
-	<script data-main="<?php echo $var->modulePublicUrl; ?>js/datatable-example.js" src="<?php echo $var->publicUrl; ?>js/libs/require.js"></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>DataTable Example</title>
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/libs/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/libs/jquery-ui/jquery-ui.css">
+    <link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/libs/data-tables/css/jquery.dataTables.css">
+    <link rel="stylesheet" href="<?php echo $var->publicUrl; ?>css/style.css">
+    <?php echo $var->additionalStylesheets; ?>
+    <script src="<?php echo $var->publicUrl; ?>js/libs/modernizr.js"></script>
+    <?php include(APPLICATION_ROOT . "system/core/backend/views/html-output/require-js-config.inc.php"); ?>
+    <script data-main="<?php echo $var->modulePublicUrl; ?>js/datatable-example.js" src="<?php echo $var->publicUrl; ?>js/libs/require.js"></script>
 </head>
 <body>
-	<div class="pixelmanager-iframe-wrapper"></div>
+    <div class="pixelmanager-iframe-wrapper"></div>
 </body>
 </html>
 ```
@@ -165,13 +165,13 @@ system/custom/backend/modules/datatable-example/public/js/datatable-example.js
 'use strict';
 require(
 [
-	"jquery",
-	"modules/translate",
-	"modules/data-table",
-	"modules/modal-popup"
+    "jquery",
+    "modules/translate",
+    "modules/data-table",
+    "modules/modal-popup"
 ], 
 function(
-	$, translate, DataTable, modalPopup
+    $, translate, DataTable, modalPopup
 ) {
     $(function() {
 
@@ -182,7 +182,7 @@ function(
 
         // The inerited init()-function triggers the creation of the necessary DOM-elements
         // into the container-element we passed to the constructor above
-    	ExampleDataTable.init();
+        ExampleDataTable.init();
 
     });
 });
@@ -195,12 +195,12 @@ Now the only things still missing are the two *controllers*. First, a descendant
 ```php
 system/custom/backend/modules/datatable-example/DataTableExampleController.php
 <?php
-	class DataTableExampleController extends HtmlOutputController
-	{
-		public function defaultAction()
-		{
-		}
-	}
+    class DataTableExampleController extends HtmlOutputController
+    {
+        public function defaultAction()
+        {
+        }
+    }
 ?>
 ```
 
@@ -209,14 +209,14 @@ Nothing special here, it inherits everything needed vom *HtmlOutputController*. 
 ```php
 system/custom/backend/modules/datatable-example/DataTableExampleDataExchangeController.php
 <?php
-	class DataTableExampleDataExchangeController extends DataTableExchangeController
-	{
-		public function __construct()
-		{
-			$data_table = new DataTableExample();
-			$this->setDataTable($data_table);
-		}
-	}
+    class DataTableExampleDataExchangeController extends DataTableExchangeController
+    {
+        public function __construct()
+        {
+            $data_table = new DataTableExample();
+            $this->setDataTable($data_table);
+        }
+    }
 ?>
 ```
 
@@ -227,30 +227,32 @@ Now we have all our files in place. The only thing left to do is registering the
 ```php
 system/custom/config/main.config.php
 <?php return array(
-	'backendModules' => array(
-		'dataTableExample' => array(
-			'name'						  => 'DataTable Example',
-			'url'						  => 'datatable-example',
-			'htmlOutputView'			  => APPLICATION_ROOT . 'system/custom/backend/modules/datatable-example/DataTableExample.php',
-			'htmlOutputControllerFile'	  => APPLICATION_ROOT . 'system/custom/backend/modules/datatable-example/DataTableExampleController.php',
-			'htmlOutputControllerClass'	  => 'DataTableExampleController',
-			'dataExchangeControllerFile'  => APPLICATION_ROOT . 'system/custom/backend/modules/datatable-example/DataTableExampleDataExchangeController.php',
-			'dataExchangeControllerClass' => 'DataTableExampleDataExchangeController',
-			'publicFolderUrl'			  => 'system/custom/backend/modules/datatable-example/public/',
-			'aclResourceId'				  => 'DataTableExampleModule',
-			'showInTabGroup'			  => 'myModules',
-			'position'					  => 1,
-		),
-		// [...]
-	),
-	'backendModulesTabGroups' => array(
-		'myModules' => array(
-			'caption' 					  => 'My modules',
-			'position'					  => 1,
-		),
-		// [...]
-	),
-	// [...]
+    'backendModules' => array(
+        'dataTableExample' => array(
+            'name'                        => 'DataTable Example',
+            'url'                         => 'datatable-example',
+            'htmlOutputView'              => APPLICATION_ROOT . 'system/custom/backend/modules/datatable-example/DataTableExample.php',
+            'htmlOutputControllerFile'    => APPLICATION_ROOT . 'system/custom/backend/modules/datatable-example/DataTableExampleController.php',
+            'htmlOutputControllerClass'   => 'DataTableExampleController',
+            'dataExchangeControllerFile'  => APPLICATION_ROOT . 'system/custom/backend/modules/datatable-example/DataTableExampleDataExchangeController.php',
+            'dataExchangeControllerClass' => 'DataTableExampleDataExchangeController',
+            'publicFolderUrl'             => 'system/custom/backend/modules/datatable-example/public/',
+            'aclResourceId'               => 'DataTableExampleModule',
+            'showInTabGroup'              => 'myModules',
+            'position'                    => 1,
+        ),
+        // [...]
+    ),
+    'backendModulesTabGroups' => array(
+        'myModules' => array(
+            'caption'                     => 'My modules',
+            'position'                    => 1,
+        ),
+        // [...]
+    ),
+    'showBackendModulesMenu'              => true,
+    'showBackendModulesTab'               => true,
+    // [...]
 ); ?>
 ```
 
@@ -273,48 +275,48 @@ The name of the new table is expected to be the same as the first, but with "_tr
 ```php
 system/custom/library/DataTableExample.php
 <?php
-	class DataTableExample extends DataTable
-	{
-		public function __construct()
-		{
-			// Important: Call the inherited constructor
+    class DataTableExample extends DataTable
+    {
+        public function __construct()
+        {
+            // Important: Call the inherited constructor
             parent::__construct();
 
-			// The name of database-table we want to use (without the prefix)
+            // The name of database-table we want to use (without the prefix)
             $this->setDbTable('datatable_example');
 
             // The fields we like to define, the IDs map to the column names of the table
             $this->setFields(
-				array(
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield1',
-						'caption' => 'Text-field 1',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield2',
-						'caption' => 'Text-field 2',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'multiLingualTextfield',
-						'caption' => 'Multi-lingual',
-						'parameters' => array(),
-					),
-				)
-			);
+                array(
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield1',
+                        'caption' => 'Text-field 1',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield2',
+                        'caption' => 'Text-field 2',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'multiLingualTextfield',
+                        'caption' => 'Multi-lingual',
+                        'parameters' => array(),
+                    ),
+                )
+            );
 
             // The fields we would like to show in the main list
             $this->setColumns(
-				array(
+                array(
                     array(
                         'id' => 'textfield1',
                         'caption' => 'Text-field 1',
@@ -327,10 +329,10 @@ system/custom/library/DataTableExample.php
                         'id' => 'multiLingualTextfield',
                         'caption' => 'Multi-lingual',
                     ),
-				)
-			);
-		}
-	}
+                )
+            );
+        }
+    }
 ?>
 ```
 
@@ -345,68 +347,68 @@ If you define a lot of fields it can quickly get confusing for the user. To crea
 ```php
 system/custom/library/DataTableExample.php
 <?php
-	class DataTableExample extends DataTable
-	{
-		public function __construct()
-		{
-			// Important: Call the inherited constructor
+    class DataTableExample extends DataTable
+    {
+        public function __construct()
+        {
+            // Important: Call the inherited constructor
             parent::__construct();
 
-			// The name of database-table we want to use (without the prefix)
+            // The name of database-table we want to use (without the prefix)
             $this->setDbTable('datatable_example');
 
             // The fields we like to define, the IDs map to the column names of the table
             $this->setFields(
-				array(
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield1',
-						'caption' => 'Text-field 1',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield2',
-						'caption' => 'Text-field 2',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'multiLingualTextfield',
-						'caption' => 'Multi-lingual',
-						'parameters' => array(),
-					),
-				)
-			);
+                array(
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield1',
+                        'caption' => 'Text-field 1',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield2',
+                        'caption' => 'Text-field 2',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'multiLingualTextfield',
+                        'caption' => 'Multi-lingual',
+                        'parameters' => array(),
+                    ),
+                )
+            );
 
-			// Set up the tabs
+            // Set up the tabs
             $this->setEditorTabs(
-				array(
-					array(
-						'id' => 'firstTab',
-						'caption' => 'First tab',
-						'fields' => array(
+                array(
+                    array(
+                        'id' => 'firstTab',
+                        'caption' => 'First tab',
+                        'fields' => array(
                             'textfield1', 'textfield2',
-						)
-					),
-					array(
-						'id' => 'secondTab',
-						'caption' => 'Second tab',
-						'fields' => array(
+                        )
+                    ),
+                    array(
+                        'id' => 'secondTab',
+                        'caption' => 'Second tab',
+                        'fields' => array(
                             'multiLingualTextfield',
-						)
-					),
-				)
-			);
+                        )
+                    ),
+                )
+            );
 
             // The fields we would like to show in the main list
             $this->setColumns(
-				array(
+                array(
                     array(
                         'id' => 'textfield1',
                         'caption' => 'Text-field 1',
@@ -419,10 +421,10 @@ system/custom/library/DataTableExample.php
                         'id' => 'multiLingualTextfield',
                         'caption' => 'Multi-lingual',
                     ),
-				)
-			);
-		}
-	}
+                )
+            );
+        }
+    }
 ?>
 ```
 
@@ -440,9 +442,9 @@ A simple example:
 #!smarty
 system/custom/frontend/templates/pages/standard.tpl
 {block name=content append}
-	{$content}
-	{getDataTableAllRows var="allRows" class="DataTableExample"}
-	{debug}
+    {$content}
+    {getDataTableAllRows var="allRows" class="DataTableExample"}
+    {debug}
 {/block}
 ```
 
@@ -460,10 +462,10 @@ Often it is necessary to display the content of a list in an sorted order. You c
 #!smarty
 system/custom/frontend/templates/pages/standard.tpl
 {block name=content append}
-	{$content}
-	{getDataTableAllRows var="allRows" class="DataTableExample"}
-	{$test = $allRows|@sortDataTableRows:'textfield2':'asc'}
-	{debug}
+    {$content}
+    {getDataTableAllRows var="allRows" class="DataTableExample"}
+    {$test = $allRows|@sortDataTableRows:'textfield2':'asc'}
+    {debug}
 {/block}
 ```
 
@@ -478,64 +480,64 @@ Let's take a look at the next example:
 ```php
 system/custom/library/DataTableExample.php
 <?php
-	class DataTableExample extends DataTable
-	{
-		public function __construct()
-		{
-			// Important: Call the inherited constructor
+    class DataTableExample extends DataTable
+    {
+        public function __construct()
+        {
+            // Important: Call the inherited constructor
             parent::__construct();
 
-			// The name of database-table we want to use (without the prefix)
+            // The name of database-table we want to use (without the prefix)
             $this->setDbTable('datatable_example');
 
             // The fields we like to define, the IDs map to the column names of the table
             $this->setFields(
-				array(
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield1',
-						'caption' => 'Text-field 1',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield2',
-						'caption' => 'Text-field 2',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'multiLingualTextfield',
-						'caption' => 'Multi-lingual',
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'image',
-						'dbFieldType' => 'string',
-						'autoMagic' => true, // this makes the magic happen :-)
-						'id' => 'image',
-						'caption' => Translate::get('Image'),
-						'parameters' => array(
-							'maxWidth' => 400,
-							'maxHeight' => 400,
-							'additionalSizes' => array(
-								array(
-									'id' => 'popup'
-								)
-							)
-						),
-					),
-				)
-			);
+                array(
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield1',
+                        'caption' => 'Text-field 1',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield2',
+                        'caption' => 'Text-field 2',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'multiLingualTextfield',
+                        'caption' => 'Multi-lingual',
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'image',
+                        'dbFieldType' => 'string',
+                        'autoMagic' => true, // this makes the magic happen :-)
+                        'id' => 'image',
+                        'caption' => Translate::get('Image'),
+                        'parameters' => array(
+                            'maxWidth' => 400,
+                            'maxHeight' => 400,
+                            'additionalSizes' => array(
+                                array(
+                                    'id' => 'popup'
+                                )
+                            )
+                        ),
+                    ),
+                )
+            );
 
             // The fields we would like to show in the main list
             $this->setColumns(
-				array(
+                array(
                     array(
                         'id' => 'textfield1',
                         'caption' => 'Text-field 1',
@@ -552,13 +554,13 @@ system/custom/library/DataTableExample.php
                         'id' => 'image',
                         'caption' => 'Image',
                     ),
-				)
-			);
+                )
+            );
 
-			// Set up a folder relative to /user-data/ to store the images in
-			$this->setImageFolder('datatable-example/');
-		}
-	}
+            // Set up a folder relative to /user-data/ to store the images in
+            $this->setImageFolder('datatable-example/');
+        }
+    }
 ?>
 ```
 
@@ -579,65 +581,65 @@ Let's take a look at a more complex *autoMagic*-example:
 ```php
 system/custom/library/DataTableExample.php
 <?php
-	class DataTableExample extends DataTable
-	{
-		public function __construct()
-		{
-			// Important: Call the inherited constructor
+    class DataTableExample extends DataTable
+    {
+        public function __construct()
+        {
+            // Important: Call the inherited constructor
             parent::__construct();
 
-			// The name of database-table we want to use (without the prefix)
+            // The name of database-table we want to use (without the prefix)
             $this->setDbTable('datatable_example');
 
             // The fields we like to define, the IDs map to the column names of the table
             $this->setFields(
-				array(
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield1',
-						'caption' => 'Text-field 1',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'textfield2',
-						'caption' => 'Text-field 2',
-						'untranslatable' => true,
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'multiLingualTextfield',
-						'caption' => 'Multi-lingual',
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'array',
-						'dbFieldType' => 'string', // The array will be stored as an JSON-encoded string
-						'autoMagic' => true,       // All sub fields have autoMagic => true automatically
-						'untranslatable' => true,  // The array itself cannot be translatable
-						'id' => 'imageGallery',
-						'caption' => 'Image gallery',
-						'parameters' => array(
-							'columns' => array(
-								array(
-									'caption' =>'Image',
-									'fieldId' => 'image'
-								),
-								array(
-									'caption' =>  'Alt text',
-									'fieldId' => 'altText'
-								),
-								array(
-									'caption' =>  'Title',
-									'fieldId' => 'title'
-								),
-							),
-							'fields' => array(
+                array(
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield1',
+                        'caption' => 'Text-field 1',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'textfield2',
+                        'caption' => 'Text-field 2',
+                        'untranslatable' => true,
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'multiLingualTextfield',
+                        'caption' => 'Multi-lingual',
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'array',
+                        'dbFieldType' => 'string', // The array will be stored as an JSON-encoded string
+                        'autoMagic' => true,       // All sub fields have autoMagic => true automatically
+                        'untranslatable' => true,  // The array itself cannot be translatable
+                        'id' => 'imageGallery',
+                        'caption' => 'Image gallery',
+                        'parameters' => array(
+                            'columns' => array(
+                                array(
+                                    'caption' =>'Image',
+                                    'fieldId' => 'image'
+                                ),
+                                array(
+                                    'caption' =>  'Alt text',
+                                    'fieldId' => 'altText'
+                                ),
+                                array(
+                                    'caption' =>  'Title',
+                                    'fieldId' => 'title'
+                                ),
+                            ),
+                            'fields' => array(
                                 array(
                                     'type' => 'image',
                                     'id' => 'image',
@@ -652,27 +654,27 @@ system/custom/library/DataTableExample.php
                                         )
                                     ),
                                 ),
-								array(
-									'type' => 'singleLineText',
-									'id' => 'altText',
-									'caption' => 'Alt text',
-									'parameters' => array(),
-								),
-								array(
-									'type' => 'singleLineText',
-									'id' => 'title',
-									'caption' => 'Title',
-									'parameters' => array(),
-								),
-							)
-						)
-					),
-				)
-			);
+                                array(
+                                    'type' => 'singleLineText',
+                                    'id' => 'altText',
+                                    'caption' => 'Alt text',
+                                    'parameters' => array(),
+                                ),
+                                array(
+                                    'type' => 'singleLineText',
+                                    'id' => 'title',
+                                    'caption' => 'Title',
+                                    'parameters' => array(),
+                                ),
+                            )
+                        )
+                    ),
+                )
+            );
 
             // The fields we would like to show in the main list
             $this->setColumns(
-				array(
+                array(
                     array(
                         'id' => 'textfield1',
                         'caption' => 'Text-field 1',
@@ -685,13 +687,13 @@ system/custom/library/DataTableExample.php
                         'id' => 'multiLingualTextfield',
                         'caption' => 'Multi-lingual',
                     ),
-				)
-			);
+                )
+            );
 
-			// Set up a folder relative to /user-data/ to store the images in
-			$this->setImageFolder('datatable-example/');
-		}
-	}
+            // Set up a folder relative to /user-data/ to store the images in
+            $this->setImageFolder('datatable-example/');
+        }
+    }
 ?>
 ```
 
@@ -717,52 +719,52 @@ The next two examples for the sake of brevity contain only the bare essentials.
 ```php
 system/custom/library/Products.php
 <?php
-	class Products extends DataTable
-	{
-		public function __construct()
-		{
-			// Important: Call the inherited constructor
-			parent::__construct();
+    class Products extends DataTable
+    {
+        public function __construct()
+        {
+            // Important: Call the inherited constructor
+            parent::__construct();
 
-			// The name of database-table we want to use (without the prefix)
-			$this->setDbTable('products');
+            // The name of database-table we want to use (without the prefix)
+            $this->setDbTable('products');
 
             // The fields we like to define, the IDs map to the column names of the table
-			$this->setFields(
-				array(
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'article-number',
-						'caption' => 'Article number',
-						'parameters' => array(),
-						'untranslatable' => true,
-					),				
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'name',
-						'caption' => 'Name',
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'assignDataTableRows',
-						'dbFieldType' => 'string',
-						'autoMagic' => true,
-						'untranslatable' => true,
-						'id' => 'assigned-keywords',
-						'caption' => 'Keywords',
+            $this->setFields(
+                array(
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'article-number',
+                        'caption' => 'Article number',
+                        'parameters' => array(),
+                        'untranslatable' => true,
+                    ),              
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'name',
+                        'caption' => 'Name',
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'assignDataTableRows',
+                        'dbFieldType' => 'string',
+                        'autoMagic' => true,
+                        'untranslatable' => true,
+                        'id' => 'assigned-keywords',
+                        'caption' => 'Keywords',
                         'connectionId' => 'ProductsKeywords',
-						'parameters' => array(
+                        'parameters' => array(
                             'dataTableClassName' => 'ProductsKeywords',
-						),
-					),
-				)
-			);
+                        ),
+                    ),
+                )
+            );
 
             // The fields we would like to show in the main list
-			$this->setColumns(
-				array(
+            $this->setColumns(
+                array(
                     array(
                         'id' => 'article-number',
                         'caption' => 'Article number',
@@ -771,93 +773,93 @@ system/custom/library/Products.php
                         'id' => 'name',
                         'caption' => 'Name',
                     ),
-				)
-			);
+                )
+            );
 
-			// The content of the column with the passed ID is used for display in the assignment list
-			$this->setAssignmentListColumnId('name');
+            // The content of the column with the passed ID is used for display in the assignment list
+            $this->setAssignmentListColumnId('name');
 
-			// Now we set up the connection to the class "ProductsKeywords"
-			$this->setConnectedDataTables(
-				array(
-					'ProductsKeywords' => array(
-						'dataTableClassName' => 'ProductsKeywords',
-						'dbTable' => 'products_to_products_keywords',
+            // Now we set up the connection to the class "ProductsKeywords"
+            $this->setConnectedDataTables(
+                array(
+                    'ProductsKeywords' => array(
+                        'dataTableClassName' => 'ProductsKeywords',
+                        'dbTable' => 'products_to_products_keywords',
                         'dbKeySelf' => 'products-row-id',
                         'dbKeyForeign' => 'products-keywords-row-id',
-					),
-				)
-			);
-		}
+                    ),
+                )
+            );
+        }
 
-	}
+    }
 ?>
 ```
 
 ```php
 system/custom/library/ProductsKeywords.php
 <?php
-	class ProductsKeywords extends DataTable
-	{
-		public function __construct()
-		{
-			// Important: Call the inherited constructor
-			parent::__construct();
+    class ProductsKeywords extends DataTable
+    {
+        public function __construct()
+        {
+            // Important: Call the inherited constructor
+            parent::__construct();
 
-			// The name of database-table we want to use (without the prefix)
-			$this->setDbTable('products_keywords');
+            // The name of database-table we want to use (without the prefix)
+            $this->setDbTable('products_keywords');
 
             // The fields we like to define, the IDs map to the column names of the table
-			$this->setFields(
-				array(
-					array(
-						'type' => 'singleLineText',
-						'dbFieldType' => 'string',
-						'id' => 'name',
-						'caption' => 'Name',
-						'parameters' => array(),
-					),
-					array(
-						'type' => 'assignDataTableRows',
-						'dbFieldType' => 'string',
-						'autoMagic' => true,
-						'untranslatable' => true,
-						'id' => 'assigned-products',
-						'caption' => 'Products',
+            $this->setFields(
+                array(
+                    array(
+                        'type' => 'singleLineText',
+                        'dbFieldType' => 'string',
+                        'id' => 'name',
+                        'caption' => 'Name',
+                        'parameters' => array(),
+                    ),
+                    array(
+                        'type' => 'assignDataTableRows',
+                        'dbFieldType' => 'string',
+                        'autoMagic' => true,
+                        'untranslatable' => true,
+                        'id' => 'assigned-products',
+                        'caption' => 'Products',
                         'connectionId' => 'Products',
-						'parameters' => array(
+                        'parameters' => array(
                             'dataTableClassName' => 'Products',
-						),
-					),
-				)
-			);
+                        ),
+                    ),
+                )
+            );
 
             // The fields we would like to show in the main list
-			$this->setColumns(
-				array(
-					array(
-						'id' => 'name',
-						'caption' => 'Name',
-					),
-				)
-			);
+            $this->setColumns(
+                array(
+                    array(
+                        'id' => 'name',
+                        'caption' => 'Name',
+                    ),
+                )
+            );
 
-			// The content of the column with the passed ID is used for display in the assignment list
-			$this->setAssignmentListColumnId('name');
+            // The content of the column with the passed ID is used for display in the assignment list
+            $this->setAssignmentListColumnId('name');
 
-			// Now we set up the connection to the class "Products"
-			$this->setConnectedDataTables(
-				array(
-					'Products' => array(
-						'dataTableClassName' => 'Products',
-						'dbTable' => 'products_to_products_keywords',
+            // Now we set up the connection to the class "Products"
+            $this->setConnectedDataTables(
+                array(
+                    'Products' => array(
+                        'dataTableClassName' => 'Products',
+                        'dbTable' => 'products_to_products_keywords',
                         'dbKeySelf' => 'products-keywords-row-id',
                         'dbKeyForeign' => 'products-row-id',
-					),
-				)
-			);
-		}
-	}
+                    ),
+                )
+            );
+        }
+    }
 ?>
 ```
 
@@ -921,53 +923,53 @@ Inheritance in JavaScript works fundamentally different than in PHP for example.
 'use strict';
 require(
 [
-	"jquery",
-	"modules/translate",
-	"modules/data-table"
+    "jquery",
+    "modules/translate",
+    "modules/data-table"
 ], 
 function(
-	$, translate, DataTable
-) {															
+    $, translate, DataTable
+) {                                                         
     $(function() {
 
-		// Create a derived instance of the DataTable-object
-		function DerivedDataTable(moduleUrl, containerSelector, languagesConfig){
-			DataTable.apply(this, arguments)
-		}
-		DerivedDataTable.prototype = new DataTable();
-		DerivedDataTable.constructor = DerivedDataTable;
+        // Create a derived instance of the DataTable-object
+        function DerivedDataTable(moduleUrl, containerSelector, languagesConfig){
+            DataTable.apply(this, arguments)
+        }
+        DerivedDataTable.prototype = new DataTable();
+        DerivedDataTable.constructor = DerivedDataTable;
 
-    	// Overwrite the method which controls the default sorting
-    	// Now on first display the list will be sorted descending by the second column
-    	DerivedDataTable.prototype.getDataTablesDefaultSorting = function() {
-			return [[2, "desc"]];
-		}
+        // Overwrite the method which controls the default sorting
+        // Now on first display the list will be sorted descending by the second column
+        DerivedDataTable.prototype.getDataTablesDefaultSorting = function() {
+            return [[2, "desc"]];
+        }
 
-		// Overwrite the method which is called everytime a row is successfully saved
-		DerivedDataTable.prototype.saveRowSuccess = function(event, data) {
-			
-			// but in this case we want to call the original, inherited method first
-			DataTable.prototype.saveRowSuccess.apply(this, arguments);
-			
-			// now we can do some additional things...
-			// [...]
-		};
+        // Overwrite the method which is called everytime a row is successfully saved
+        DerivedDataTable.prototype.saveRowSuccess = function(event, data) {
+            
+            // but in this case we want to call the original, inherited method first
+            DataTable.prototype.saveRowSuccess.apply(this, arguments);
+            
+            // now we can do some additional things...
+            // [...]
+        };
 
-		// Sometimes it is necessary to edit the DOM-structure
-		DerivedDataTable.prototype.insertHtml = function() {
+        // Sometimes it is necessary to edit the DOM-structure
+        DerivedDataTable.prototype.insertHtml = function() {
 
-			// First call the inherited functionality
-			DataTable.prototype.insertHtml.apply(this, arguments);
-			
-			// Now make some interesting changes to the DOM, like removing the Add-button...
-			$('#btn_add').remove();
-		}
-		
-    	// In the last step we create a new instance of the derived object...
-    	var InstanceOfDerivedDataTable = new DerivedDataTable('datatable-example', '.pixelmanager-iframe-wrapper');
-    	
-		// ...and let the inherited code handle everything else
-    	InstanceOfDerivedDataTable.init();
+            // First call the inherited functionality
+            DataTable.prototype.insertHtml.apply(this, arguments);
+            
+            // Now make some interesting changes to the DOM, like removing the Add-button...
+            $('#btn_add').remove();
+        }
+        
+        // In the last step we create a new instance of the derived object...
+        var InstanceOfDerivedDataTable = new DerivedDataTable('datatable-example', '.pixelmanager-iframe-wrapper');
+        
+        // ...and let the inherited code handle everything else
+        InstanceOfDerivedDataTable.init();
     });
 });
 ```
