@@ -23,8 +23,7 @@
 * [Working with the API](Working-with-the-API)
 * References
     - [Configuration](Configuration)
-    - Plugin hooks
+    - [Plugin hooks](Plugin-hooks)
     - [Standard DataEditor plugins](Standard-DataEditor-plugins)
     - [Standard frontend modules](Standard-frontend-modules)
     - [Standard smarty plugins](Standard-smarty-plugins)
-    - Global elements
